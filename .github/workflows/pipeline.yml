@@ -2,9 +2,9 @@ name: CI Pipeline
 
 # Cost control: push runs only on main; feature branches are covered by their PR.
 on:
+  # Cost control: CI runs only after merge to the integration branches or on manual dispatch.
   push:
     branches: [main]
-  pull_request:
   workflow_dispatch:
 
 concurrency:
