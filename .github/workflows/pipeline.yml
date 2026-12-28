@@ -1,11 +1,22 @@
 name: CI Pipeline
 
-on: [ push, pull_request, workflow_dispatch ]
+# Cost control: push runs only on main; feature branches are covered by their PR.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: pipeline-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
 
 jobs:
   php-tests:
     name: PHP Tests
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     strategy:
       matrix:
         php-version: [ 8.3, 8.4, 8.5 ]
